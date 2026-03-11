@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carta para mi Espocita 🌸</title>
+
+<style>
+body{
+    background: linear-gradient(135deg, #ffe6f0, #e6f3ff);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    overflow: hidden;
+}
+
+.letter-container {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    text-align: center;
+    max-width: 400px;
+    position: relative;
+}
+
+h1 {
+    color: #ff4da6;
+    margin-bottom: 30px;
+    font-size: 2em;
+}
+
+.read-btn {
+    background: #ff4da6;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(255,77,166,0.3);
+}
+
+.read-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 30px rgba(255,77,166,0.4);
+}
+
+/* CONTENEDOR LIRIO */
+
+.flower {
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 200px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s ease;
+}
+
+.flower.show {
+    opacity: 1;
+    visibility: visible;
+    animation: bounceIn 1s ease;
+}
+
+@keyframes bounceIn {
+    0% { transform: translateX(-50%) scale(0) rotate(-180deg); opacity: 0; }
+    50% { transform: translateX(-50%) scale(1.2) rotate(20deg); opacity: 0.8; }
+    100% { transform: translateX(-50%) scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* LIRIO SVG */
+
+.lily {
+    width: 200px;
+    height: 200px;
+}
+
+.petal {
+    fill:#ff4da6;
+    opacity:0;
+    transform-origin:100px 90px;
+    transition:all 0.6s ease;
+}
+
+.center {
+    fill:gold;
+}
+
+.message {
+    margin-top: 50px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+    font-size: 1.3em;
+    color: #333;
+    line-height: 1.5;
+    min-height: 100px;
+}
+
+.message.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* TALLO */
+
+.stem{
+    fill:#2ecc71;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="letter-container">
+
+<h1>🌸 Carta Especial para Ti 🌸</h1>
+
+<button class="read-btn" id="readBtn">Leer Carta</button>
+
+<div class="flower" id="flower">
+
+<svg class="lily" viewBox="0 0 200 220">
+
+<!-- PETALOS DEL LIRIO -->
+
+<path class="petal" d="M100 70 C70 10 30 30 60 100 C80 120 95 110 100 90"/>
+<path class="petal" d="M100 70 C130 10 170 30 140 100 C120 120 105 110 100 90"/>
+<path class="petal" d="M100 80 C40 60 40 120 80 140 C95 140 105 120 100 100"/>
+<path class="petal" d="M100 80 C160 60 160 120 120 140 C105 140 95 120 100 100"/>
+<path class="petal" d="M100 60 C90 10 110 10 100 95"/>
+
+<!-- CENTRO -->
+
+<circle class="center" cx="100" cy="95" r="10"/>
+
+<!-- TALLO -->
+
+<rect class="stem" x="97" y="100" width="6" height="120"/>
+
+</svg>
+
+</div>
+
+<div class="message" id="message">
+
+Mi querida Espocita 💝,<br><br>
+
+Extraño cada parte de ti… 💗
+Tengo muchísimas ganas de verte, abrazarte fuerte y volver a acariciarte con todo el cariño que siento por ti. 🫶✨
+Quiero sentirte cerca otra vez, porque contigo todo se siente más bonito. 🌸💞<br><br>
+
+Con todo amor Tu Espocito ❤️
+
+</div>
+
+</div>
+
+<script>
+
+const readBtn = document.getElementById('readBtn');
+const flower = document.getElementById('flower');
+const message = document.getElementById('message');
+const petals = document.querySelectorAll('.petal');
+
+let isOpen = false;
+
+readBtn.addEventListener('click', () => {
+
+if (isOpen) {
+
+flower.classList.remove('show');
+message.classList.remove('show');
+readBtn.textContent = 'Leer Carta';
+
+petals.forEach(p=>{
+p.style.opacity=0;
+p.style.transform="scale(0)";
+});
+
+isOpen=false;
+
+} else {
+
+flower.classList.add('show');
+
+setTimeout(()=>{
+message.classList.add('show');
+},800);
+
+readBtn.textContent='Cerrar';
+isOpen=true;
+
+petals.forEach((petal,index)=>{
+setTimeout(()=>{
+petal.style.opacity=1;
+petal.style.transform="scale(1)";
+},200+index*200);
+});
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
